@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>موقع الانضمام - نموذج تسجيل</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container" role="main">
+    <header class="header">
+      <div class="brand" aria-hidden="false">
+        <!-- شعار نصي بسيط: يمكن استبداله بصورة لوغو لاحقًا -->
+        <div class="logo-circle" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="56" height="56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="#0b5394" stroke-width="4"/>
+            <text x="50%" y="54%" text-anchor="middle" font-size="36" fill="#0b5394" font-family="Arial, Noto Naskh Arabic" dy=".35em">ع</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="site-title">موقع الانضمام</h1>
+          <p class="site-slogan">شيعة الإمام علي عليه السلام — الأمن السيبراني</p>
+        </div>
+      </div>
+
+      <p class="subtitle">يرجى تعبئة الحقول التالية بدقة. الحقول المعلّمة <span class="required small">*</span> مطلوبة.</p>
+    </header>
+
+    <form id="joinForm" class="form" novalidate>
+      <div class="field">
+        <label for="fullName">الاسم الثلاثي <span class="required">*</span></label>
+        <input id="fullName" name="fullName" type="text" placeholder="مثال: محمد أحمد علي" required />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="motherName">اسم الأم <span class="required">*</span></label>
+          <input id="motherName" name="motherName" type="text" placeholder="اسم الأم" required />
+        </div>
+        <div class="field">
+          <label for="fatherName">اسم الأب <span class="required">*</span></label>
+          <input id="fatherName" name="fatherName" type="text" placeholder="اسم الأب" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="age">العمر <span class="required">*</span></label>
+          <input id="age" name="age" type="number" min="12" max="120" placeholder="مثلاً: 28" required />
+        </div>
+
+        <div class="field">
+          <label for="governorate">المحافظة <span class="required">*</span></label>
+          <select id="governorate" name="governorate" required>
+            <option value="">اختر المحافظة أو خارج العراق</option>
+            <option value="بغداد">بغداد</option>
+            <option value="نينوى">نينوى</option>
+            <option value="البصرة">البصرة</option>
+            <option value="الموصل">الموصل</option>
+            <option value="بابل">بابل</option>
+            <option value="الأنبار">الأنبار</option>
+            <option value="كركوك">كركوك</option>
+            <option value="خارج العراق">خارج العراق</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="countryWrapper" class="field hidden">
+        <label for="country">اذكر اسم الدولة</label>
+        <input id="country" name="country" type="text" placeholder="مثلاً: تركيا" />
+      </div>
+
+      <div class="field">
+        <label for="maritalStatus">الحالة الاجتماعية <span class="required">*</span></label>
+        <select id="maritalStatus" name="maritalStatus" required>
+          <option value="">اختر الحالة الاجتماعية</option>
+          <option value="أعزب">أعزب</option>
+          <option value="متزوج">متزوج</option>
+          <option value="عزباء">عزباء</option>
+          <option value="متزوجة">متزوجة</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="education">التحصيل العلمي</label>
+        <select id="education" name="education">
+          <option value="">اختر التحصيل العلمي</option>
+          <option value="أمي">أمي</option>
+          <option value="ابتدائي">ابتدائي</option>
+          <option value="اعدادي">إعدادي</option>
+          <option value="ثانوي">ثانوي</option>
+          <option value="دبلوم">دبلوم</option>
+          <option value="بكالوريوس">بكالوريوس</option>
+          <option value="ماجستير">ماجستير</option>
+          <option value="دكتوراه">دكتوراه</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="otherInfo">بيانات أخرى (اختياري)</label>
+        <textarea id="otherInfo" name="otherInfo" rows="4" placeholder="أدخل أي معلومات إضافية هنا..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">إرسال البيانات</button>
+        <button type="button" id="clearBtn" class="btn outline">مسح النموذج</button>
+      </div>
+
+      <p class="small-note">بالضغط على "إرسال البيانات" توافق على معالجة المعلومات المرسلة لأغراض التسجيل.</p>
+    </form>
+  </main>
+
+  <!-- Modal نجاح -->
+  <div id="successModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-content" role="document">
+      <h2 id="successTitle">تم إرسال البيانات بنجاح</h2>
+      <p>شكرًا — تم استلام نموذجك وسيتم معالجته.</p>
+      <button id="modalClose" class="btn primary">حسناً</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
